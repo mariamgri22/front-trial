@@ -1,0 +1,61 @@
+.post-card {
+  background-color: var(--color-background);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.post-card__image-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.post-card__image {
+  width: 100%;
+  object-fit: cover;
+}
+
+.post-card__content {
+  padding-block: var(--spacing-md);
+}
+
+.post-card__category {
+  font-size: 0.813rem;
+  color: var(--color-primary);
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: 0;
+}
+
+.post-card__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+  line-height: 30px;
+}
+
+.post-card__excerpt {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.5;
+}
+
+.post-card__meta {
+  font-size: 0.75rem;
+  line-height: 0.75rem;
+  font-weight: 400;
+  color: var(--color-text-light);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+.post-card__author {
+  color: var(--color-text);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.post-card__separator {
+  margin: 0 var(--spacing-xs);
+}

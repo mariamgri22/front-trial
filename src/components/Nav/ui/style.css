@@ -1,0 +1,116 @@
+/* ========================================================================== 
+   NAVIGATION COMPONENT
+   ========================================================================== */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-index-sticky);
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-border-light);
+  transition: transform var(--transition-slow);
+}
+
+.nav--desktop {
+  display: none;
+}
+
+.nav--hidden {
+  transform: translateY(-100%);
+}
+
+.nav__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xl);
+  height: var(--nav-height);
+}
+
+.nav__item {
+  position: relative;
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: var(--nav-height);
+  padding: 0 var(--spacing-sm);
+  color: var(--color-text);
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color var(--transition-normal);
+}
+
+.nav__icon {
+  transition: transform 0.3s ease;
+}
+
+.nav__item:hover .nav__icon {
+  transform: rotate(180deg);
+}
+
+/* ========================================================================== 
+     DROPDOWN COMPONENT
+     ========================================================================== */
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border-light);
+  min-width: 12rem;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all var(--transition-normal);
+  z-index: var(--z-index-dropdown);
+}
+
+.nav__item:hover .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 0.5rem;
+  color: var(--color-text);
+  font-size: 0.813rem;
+  transition: background-color var(--transition-fast);
+}
+.dropdown__text {
+  color: var(--color-text);
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.dropdown__item:hover .dropdown__text {
+  color: var(--color-text-light);
+  transform: translateX(6px);
+}
+
+.dropdown__row {
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.dropdown__row:last-child {
+  border-bottom: none;
+}
+
+/* ========================================================================== 
+     MEDIA QUERIES
+     ========================================================================== */
+
+@media (min-width: 768px) {
+  .nav--desktop {
+    display: block;
+  }
+}
